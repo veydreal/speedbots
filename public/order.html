@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order — Speed Bot's</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">⚡ Speed Bot's</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo"><div class="nav-logo-icon">⚡</div>Speed Bot's</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/order" class="active">Order Now</a></li>
+      <li><a href="/faq">FAQ</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li class="nav-admin-link hidden"><a href="/admin">Admin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-auth-buttons" style="display:flex;gap:.5rem;">
+        <a href="/login" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div class="nav-user-menu hidden" style="display:flex;align-items:center;gap:.75rem;">
+        <a href="/dashboard" class="btn btn-outline btn-sm">Dashboard</a>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="order-page">
+  <div class="container">
+    <div class="order-form-wrapper">
+      <div style="text-align:center;margin-bottom:2.5rem;">
+        <div class="hero-badge" style="display:inline-flex;margin-bottom:1rem;"><span class="hero-badge-dot"></span>Instant Delivery Guaranteed</div>
+        <h1 class="section-title">Place Your <span class="gradient-text">Order</span></h1>
+        <p style="color:var(--text-secondary);">Fill in the details below and we'll start processing immediately.</p>
+      </div>
+
+      <div class="card" id="order-form-card">
+        <div id="order-alert"></div>
+
+        <!-- Step 1: Platform -->
+        <div class="form-group">
+          <label class="form-label">1. Select Platform</label>
+          <div class="platform-grid" id="platform-grid">
+            <button class="platform-btn" data-platform="instagram">
+              <span class="platform-btn-icon">📸</span>Instagram
+            </button>
+            <button class="platform-btn" data-platform="tiktok">
+              <span class="platform-btn-icon">🎵</span>TikTok
+            </button>
+            <button class="platform-btn" data-platform="youtube">
+              <span class="platform-btn-icon">▶️</span>YouTube
+            </button>
+            <button class="platform-btn" data-platform="twitter">
+              <span class="platform-btn-icon">🐦</span>Twitter
+            </button>
+          </div>
+          <input type="hidden" id="selected-platform" value="">
+        </div>
+
+        <!-- Step 2: Service Type -->
+        <div class="form-group" id="service-type-group" style="display:none;">
+          <label class="form-label">2. Select Service</label>
+          <div class="platform-grid" id="service-type-grid"></div>
+          <input type="hidden" id="selected-service" value="">
+        </div>
+
+        <!-- Step 3: Target URL/Username -->
+        <div class="form-group" id="target-group" style="display:none;">
+          <label class="form-label" id="target-label">3. Username or URL</label>
+          <input type="text" class="form-control" id="target-url" placeholder="e.g. @yourusername or https://..." />
+          <div class="form-hint" id="target-hint">Enter your profile username or the URL of the specific post/video.</div>
+        </div>
+
+        <!-- Step 4: Quantity -->
+        <div class="form-group" id="quantity-group" style="display:none;">
+          <label class="form-label">4. Select Quantity</label>
+          <input type="range" id="quantity-slider" min="100" max="10000" value="1000" step="100"
+            style="width:100%;accent-color:var(--purple-primary);margin-bottom:.75rem;" />
+          <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;">
+            <input type="number" class="form-control" id="quantity-input" value="1000" min="100" max="1000000"
+              style="width:140px;" />
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm qty-preset" data-qty="500">500</button>
+              <button class="btn btn-outline btn-sm qty-preset" data-qty="1000">1K</button>
+              <button class="btn btn-outline btn-sm qty-preset" data-qty="5000">5K</button>
+              <button class="btn btn-outline btn-sm qty-preset" data-qty="10000">10K</button>
+            </div>
+          </div>
+          <div class="form-hint" id="quantity-hint">Min: 100 | Max: 100,000</div>
+        </div>
+
+        <!-- Email (for guests) -->
+        <div class="form-group" id="email-group" style="display:none;">
+          <label class="form-label">5. Your Email <span style="color:var(--text-muted);font-size:.75rem;">(for order updates)</span></label>
+          <input type="email" class="form-control" id="order-email" placeholder="your@email.com" />
+        </div>
+
+        <!-- Price Display -->
+        <div class="price-display" id="price-display" style="display:none;">
+          <div class="price-display-value" id="price-value">$0.00</div>
+          <div class="price-display-label" id="price-label">Total price</div>
+          <div style="margin-top:.75rem;display:flex;gap:1rem;justify-content:center;font-size:.8rem;color:var(--text-muted);">
+            <span>✅ Instant Start</span>
+            <span>🛡️ No Password Needed</span>
+            <span>💸 Money-Back Guarantee</span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn btn-primary btn-full btn-lg" id="submit-btn" style="display:none;" onclick="submitOrder()">
+          ⚡ Place Order Now
+        </button>
+      </div>
+
+      <!-- Success State -->
+      <div class="card" id="order-success" style="display:none;text-align:center;padding:3rem;">
+        <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+        <h2 style="margin-bottom:.5rem;">Order Placed!</h2>
+        <p style="color:var(--text-secondary);margin-bottom:.5rem;">Your order is now processing.</p>
+        <p style="margin-bottom:2rem;">Order ID: <strong id="success-order-id" style="color:var(--purple-light);font-family:var(--font-mono);"></strong></p>
+        <div class="progress-bar-wrap" style="margin-bottom:2rem;">
+          <div class="progress-bar-fill" id="success-progress" style="width:5%;"></div>
+        </div>
+        <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:2rem;">
+          Status: <span class="status-badge status-pending" id="success-status">pending</span>
+        </p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+          <button class="btn btn-outline" onclick="resetForm()">Place Another Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;padding:2rem;border-top:1px solid var(--border);">
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:.25rem;">🔒</div>
+        <div style="font-size:.8rem;color:var(--text-muted);">SSL Secured</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:.25rem;">⚡</div>
+        <div style="font-size:.8rem;color:var(--text-muted);">Instant Delivery</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:.25rem;">💰</div>
+        <div style="font-size:.8rem;color:var(--text-muted);">Money-Back Guarantee</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:.25rem;">🎧</div>
+        <div style="font-size:.8rem;color:var(--text-muted);">24/7 Support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 Speed Bot's. All rights reserved.</span>
+      <a href="/terms" style="color:var(--text-muted);">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+// ── Service definitions for pricing ─────────────────────────────
+const SERVICES = {
+  instagram: {
+    followers: { label: 'Followers', icon: '👥', price: 4.99, min: 100, max: 100000, delivery: '1-6 hours' },
+    likes:     { label: 'Likes',     icon: '❤️', price: 2.49, min: 100, max: 50000,  delivery: '0-2 hours' },
+    views:     { label: 'Views',     icon: '👁️', price: 0.69, min: 500, max: 500000, delivery: '0-1 hour' },
+    comments:  { label: 'Comments',  icon: '💬', price: 12.0, min: 10,  max: 5000,   delivery: '6-24 hours' }
+  },
+  tiktok: {
+    followers: { label: 'Followers', icon: '👤', price: 5.99, min: 100,  max: 100000,  delivery: '1-12 hours' },
+    likes:     { label: 'Likes',     icon: '♥️', price: 1.99, min: 100,  max: 100000,  delivery: '0-2 hours' },
+    views:     { label: 'Views',     icon: '▶️', price: 0.29, min: 1000, max: 1000000, delivery: '0-30 min' },
+    shares:    { label: 'Shares',    icon: '🔁', price: 8.99, min: 100,  max: 10000,   delivery: '6-24 hours' }
+  },
+  youtube: {
+    views:     { label: 'Views',     icon: '▶️', price: 1.89, min: 500, max: 500000, delivery: '24-72 hours' },
+    likes:     { label: 'Likes',     icon: '👍', price: 6.99, min: 100, max: 20000,  delivery: '24-48 hours' }
+  },
+  twitter: {
+    followers: { label: 'Followers', icon: '👥', price: 7.99, min: 100, max: 50000, delivery: '12-24 hours' },
+    likes:     { label: 'Likes',     icon: '❤️', price: 3.49, min: 100, max: 50000, delivery: '1-6 hours' }
+  }
+};
+
+let selectedPlatform = '';
+let selectedService = '';
+
+// Pre-fill from URL params
+const params = new URLSearchParams(window.location.search);
+if (params.get('platform')) selectPlatform(params.get('platform'));
+if (params.get('type')) selectService(params.get('type'));
+
+// Platform selection
+document.querySelectorAll('[data-platform]').forEach(btn => {
+  btn.addEventListener('click', () => selectPlatform(btn.dataset.platform));
+});
+
+function selectPlatform(platform) {
+  if (!SERVICES[platform]) return;
+  selectedPlatform = platform;
+  document.getElementById('selected-platform').value = platform;
+
+  document.querySelectorAll('[data-platform]').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`[data-platform="${platform}"]`);
+  if (btn) btn.classList.add('active');
+
+  // Build service type buttons
+  const grid = document.getElementById('service-type-grid');
+  grid.innerHTML = '';
+  Object.entries(SERVICES[platform]).forEach(([key, svc]) => {
+    const b = document.createElement('button');
+    b.className = 'platform-btn';
+    b.dataset.service = key;
+    b.innerHTML = `<span class="platform-btn-icon">${svc.icon}</span>${svc.label}`;
+    b.addEventListener('click', () => selectService(key));
+    grid.appendChild(b);
+  });
+
+  document.getElementById('service-type-group').style.display = '';
+  document.getElementById('target-group').style.display = 'none';
+  document.getElementById('quantity-group').style.display = 'none';
+  document.getElementById('price-display').style.display = 'none';
+  document.getElementById('submit-btn').style.display = 'none';
+  document.getElementById('email-group').style.display = 'none';
+  selectedService = '';
+}
+
+function selectService(type) {
+  if (!selectedPlatform || !SERVICES[selectedPlatform][type]) return;
+  selectedService = type;
+  document.getElementById('selected-service').value = type;
+
+  document.querySelectorAll('[data-service]').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`[data-service="${type}"]`);
+  if (btn) btn.classList.add('active');
+
+  const svc = SERVICES[selectedPlatform][type];
+  const labels = {
+    followers: 'Enter your profile username or URL',
+    likes: 'Enter the URL of the post to boost likes on',
+    views: 'Enter the URL of the video to boost views on',
+    comments: 'Enter the URL of the post',
+    shares: 'Enter the URL of the video'
+  };
+
+  document.getElementById('target-label').textContent = `3. ${labels[type] || 'Username or URL'}`;
+  document.getElementById('target-hint').textContent =
+    type === 'followers' ? 'Example: @yourusername' : 'Example: https://instagram.com/p/your-post-id';
+
+  const slider = document.getElementById('quantity-slider');
+  slider.min = svc.min;
+  slider.max = Math.min(svc.max, 50000);
+  slider.value = Math.max(svc.min, 1000);
+  document.getElementById('quantity-input').value = slider.value;
+  document.getElementById('quantity-hint').textContent =
+    `Min: ${svc.min.toLocaleString()} | Max: ${svc.max.toLocaleString()} | Delivery: ${svc.delivery}`;
+
+  document.getElementById('target-group').style.display = '';
+  document.getElementById('quantity-group').style.display = '';
+  document.getElementById('email-group').style.display = currentUser ? 'none' : '';
+  document.getElementById('price-display').style.display = '';
+  document.getElementById('submit-btn').style.display = '';
+
+  updatePrice();
+}
+
+function updatePrice() {
+  if (!selectedPlatform || !selectedService) return;
+  const svc = SERVICES[selectedPlatform][selectedService];
+  const qty = parseInt(document.getElementById('quantity-input').value) || 1000;
+  const price = Math.max((qty / 1000) * svc.price, 0.99).toFixed(2);
+  document.getElementById('price-value').textContent = `$${price}`;
+  document.getElementById('price-label').textContent =
+    `Total for ${qty.toLocaleString()} ${svc.label} · ${svc.delivery}`;
+}
+
+// Sync slider and input
+document.getElementById('quantity-slider').addEventListener('input', (e) => {
+  document.getElementById('quantity-input').value = e.target.value;
+  updatePrice();
+});
+
+document.getElementById('quantity-input').addEventListener('input', (e) => {
+  document.getElementById('quantity-slider').value = e.target.value;
+  updatePrice();
+});
+
+// Preset buttons
+document.querySelectorAll('.qty-preset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const qty = parseInt(btn.dataset.qty);
+    document.getElementById('quantity-input').value = qty;
+    document.getElementById('quantity-slider').value = qty;
+    updatePrice();
+  });
+});
+
+async function submitOrder() {
+  const platform = selectedPlatform;
+  const serviceType = selectedService;
+  const targetUrl = document.getElementById('target-url').value.trim();
+  const quantity = parseInt(document.getElementById('quantity-input').value);
+  const email = document.getElementById('order-email').value.trim();
+
+  // Validate
+  if (!platform || !serviceType) {
+    return showAlert('Please select a platform and service.', 'error');
+  }
+  if (!targetUrl) {
+    return showAlert('Please enter a username or URL.', 'error');
+  }
+  if (!quantity || quantity < 100) {
+    return showAlert('Minimum order quantity is 100.', 'error');
+  }
+  if (!currentUser && !email) {
+    return showAlert('Please enter your email for order updates.', 'error');
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.innerHTML = '<span class="spinner"></span> Processing...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ platform, serviceType, targetUrl, quantity, email })
+    });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.error || 'Order failed');
+
+    // Show success
+    document.getElementById('order-form-card').style.display = 'none';
+    const successEl = document.getElementById('order-success');
+    successEl.style.display = '';
+    document.getElementById('success-order-id').textContent = data.order.orderId;
+
+    showToast('🎉 Order placed successfully!', 'success');
+
+    // Poll for status updates
+    pollOrderStatus(data.order._id || data.order.orderId);
+
+  } catch (err) {
+    showAlert(err.message, 'error');
+    btn.innerHTML = '⚡ Place Order Now';
+    btn.disabled = false;
+  }
+}
+
+function pollOrderStatus(orderId) {
+  let polls = 0;
+  const interval = setInterval(async () => {
+    polls++;
+    if (polls > 30) return clearInterval(interval);
+    try {
+      const res = await fetch(`/api/orders/${orderId}`);
+      if (!res.ok) return;
+      const order = await res.json();
+      document.getElementById('success-progress').style.width = order.progress + '%';
+      const statusEl = document.getElementById('success-status');
+      statusEl.textContent = order.status;
+      statusEl.className = `status-badge status-${order.status}`;
+      if (order.status === 'completed') {
+        clearInterval(interval);
+        showToast('✅ Order completed!', 'success');
+      }
+    } catch(e) {}
+  }, 5000);
+}
+
+function resetForm() {
+  document.getElementById('order-form-card').style.display = '';
+  document.getElementById('order-success').style.display = 'none';
+  document.getElementById('submit-btn').innerHTML = '⚡ Place Order Now';
+  document.getElementById('submit-btn').disabled = false;
+  selectedPlatform = '';
+  selectedService = '';
+  document.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('service-type-group').style.display = 'none';
+  document.getElementById('target-group').style.display = 'none';
+  document.getElementById('quantity-group').style.display = 'none';
+  document.getElementById('price-display').style.display = 'none';
+  document.getElementById('submit-btn').style.display = 'none';
+  document.getElementById('order-alert').innerHTML = '';
+}
+
+function showAlert(message, type) {
+  document.getElementById('order-alert').innerHTML =
+    `<div class="alert alert-${type}">⚠️ ${message}</div>`;
+}
+</script>
+</body>
+</html>

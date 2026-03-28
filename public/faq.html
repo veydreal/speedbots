@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Speed Bot's</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">⚡ Speed Bot's</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo"><div class="nav-logo-icon">⚡</div>Speed Bot's</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/order">Order Now</a></li>
+      <li><a href="/faq" class="active">FAQ</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-auth-buttons" style="display:flex;gap:.5rem;">
+        <a href="/login" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div class="nav-user-menu hidden" style="display:flex;align-items:center;gap:.75rem;">
+        <a href="/dashboard" class="btn btn-outline btn-sm">Dashboard</a>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:8rem 0 3rem;text-align:center;position:relative;z-index:1;">
+  <div class="container">
+    <div class="hero-badge" style="display:inline-flex;margin-bottom:1rem;"><span class="hero-badge-dot"></span>Quick Answers</div>
+    <h1 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h1>
+    <p style="color:var(--text-secondary);max-width:560px;margin:0 auto;">Everything you need to know about Speed Bot's. Can't find your answer? <a href="/contact">Contact us</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+
+    <!-- General -->
+    <div style="max-width:800px;margin:0 auto;">
+      <h2 style="font-size:1.1rem;color:var(--purple-light);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;">General</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">What is Speed Bot's? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Speed Bot's is a professional social media growth service that helps creators, businesses, and influencers grow their online presence on platforms like Instagram, TikTok, and YouTube through follower, like, and view services.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is Speed Bot's safe to use? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. We never ask for your password or any sensitive login credentials. We only need your public username or post URL. Our delivery methods are designed to appear natural and organic to social media algorithms.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Will my account get banned? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Our service is designed to be safe. We use gradual delivery patterns that mimic organic growth. However, no service can guarantee 100% immunity from platform policy changes, which is why we recommend staying within reasonable quantities.</div></div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;color:var(--purple-light);text-transform:uppercase;letter-spacing:1px;margin:2rem 0 1rem;">Orders & Delivery</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">How fast will my order be delivered? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Delivery speed depends on the service. TikTok views can arrive in under 30 minutes. Instagram followers typically take 1–6 hours. YouTube views may take 24–72 hours. Each service page shows its estimated delivery time.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What do I need to provide when ordering? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">For followers, you just need your public username (e.g., @yourhandle). For likes, views, or comments, you need the URL of the specific post or video you want to boost. Never share your password.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What if my order doesn't start? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">If your order hasn't started within 2 hours of placement, please contact our support team with your order ID. We'll investigate and either restart your order or issue a full refund.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I track my order in real time? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes! Log into your dashboard and you'll see a live progress bar and status updates for every order. Orders move from Pending → Processing → Completed automatically.</div></div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;color:var(--purple-light);text-transform:uppercase;letter-spacing:1px;margin:2rem 0 1rem;">Payments & Refunds</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">What payment methods do you accept? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">We accept all major credit and debit cards (Visa, Mastercard, Amex), PayPal, and select cryptocurrencies. All transactions are encrypted and secure.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Do you offer refunds? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. If we fail to deliver your order as promised, you are entitled to a full refund or free re-delivery. Refund requests must be made within 30 days of the order. Contact support with your order ID to initiate the process.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is there a minimum order amount? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">The minimum order varies by service — typically 100 units for followers and likes, and 500–1,000 for views. All minimums are shown on the order form. Minimum charge is $0.99.</div></div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;color:var(--purple-light);text-transform:uppercase;letter-spacing:1px;margin:2rem 0 1rem;">Account</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">Do I need an account to order? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">No, you can place orders as a guest using just your email. However, creating a free account lets you track all orders from one dashboard, save your settings, and manage your balance.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">How do I check my order status? <span class="faq-chevron">▼</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Log in to your account and visit the Dashboard. You'll see all your orders with real-time status and progress. You'll also receive email notifications when your order is completed.</div></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;padding:2rem;background:var(--grad-card);border:1px solid var(--border);border-radius:var(--radius-lg);">
+        <h3 style="margin-bottom:.5rem;">Still have questions?</h3>
+        <p style="color:var(--text-secondary);margin-bottom:1.25rem;">Our support team is available 24/7 to help you.</p>
+        <a href="/contact" class="btn btn-primary">Contact Support →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 Speed Bot's. All rights reserved.</span>
+      <span><a href="/terms" style="color:var(--text-muted);">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

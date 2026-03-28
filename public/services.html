@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Speed Bot's</title>
+  <meta name="description" content="All social media growth services. Instagram followers, likes, views. TikTok followers, likes, views. Fast delivery, best prices." />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">⚡ Speed Bot's</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<!-- Navbar (same across all pages) -->
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo"><div class="nav-logo-icon">⚡</div>Speed Bot's</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services" class="active">Services</a></li>
+      <li><a href="/order">Order Now</a></li>
+      <li><a href="/faq">FAQ</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li class="nav-admin-link hidden"><a href="/admin">Admin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-auth-buttons" style="display:flex;gap:.5rem;">
+        <a href="/login" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div class="nav-user-menu hidden" style="display:flex;align-items:center;gap:.75rem;">
+        <a href="/dashboard" class="btn btn-outline btn-sm">Dashboard</a>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<section style="padding:8rem 0 3rem;text-align:center;position:relative;z-index:1;">
+  <div class="container">
+    <div class="hero-badge" style="display:inline-flex;margin-bottom:1rem;">
+      <span class="hero-badge-dot"></span> All Services Available Now
+    </div>
+    <h1 class="section-title">Our <span class="gradient-text">Services</span></h1>
+    <p class="section-subtitle">Choose any platform, any service. Lightning-fast delivery guaranteed.</p>
+
+    <!-- Platform Filter -->
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;" id="platform-filters">
+      <button class="btn btn-primary btn-sm" data-filter="all">🌐 All Platforms</button>
+      <button class="btn btn-outline btn-sm" data-filter="instagram">📸 Instagram</button>
+      <button class="btn btn-outline btn-sm" data-filter="tiktok">🎵 TikTok</button>
+      <button class="btn btn-outline btn-sm" data-filter="youtube">▶️ YouTube</button>
+    </div>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+
+    <!-- Instagram Services -->
+    <div class="platform-section" id="section-instagram">
+      <h2 style="font-size:1.4rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;">
+        <span style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">📸 Instagram Services</span>
+      </h2>
+      <div class="services-grid">
+
+        <div class="card service-card" data-reveal>
+          <div class="service-badge">Most Popular</div>
+          <div class="service-platform"><span class="platform-dot platform-instagram"></span>Instagram</div>
+          <div class="service-icon">👥</div>
+          <div class="service-name">Instagram Followers</div>
+          <div class="service-desc">Real-looking followers to boost your Instagram profile credibility. Gradual delivery for natural growth patterns.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$4.99</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 1-6 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 100</span><span>Max: 100,000</span>
+          </div>
+          <a href="/order?platform=instagram&type=followers" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.1">
+          <div class="service-badge" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">Fast</div>
+          <div class="service-platform"><span class="platform-dot platform-instagram"></span>Instagram</div>
+          <div class="service-icon">❤️</div>
+          <div class="service-name">Instagram Likes</div>
+          <div class="service-desc">Boost engagement on your posts with high-quality Instagram likes. Improves algorithm reach instantly.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$2.49</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 0-2 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 100</span><span>Max: 50,000</span>
+          </div>
+          <a href="/order?platform=instagram&type=likes" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.2">
+          <div class="service-badge" style="background:linear-gradient(135deg,#10b981,#06b6d4);">Best Value</div>
+          <div class="service-platform"><span class="platform-dot platform-instagram"></span>Instagram</div>
+          <div class="service-icon">👁️</div>
+          <div class="service-name">Instagram Views</div>
+          <div class="service-desc">Increase Reel and video views to improve algorithm reach and discoverability across the platform.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$0.69</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 0-1 hour</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 500</span><span>Max: 500,000</span>
+          </div>
+          <a href="/order?platform=instagram&type=views" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.3">
+          <div class="service-platform"><span class="platform-dot platform-instagram"></span>Instagram</div>
+          <div class="service-icon">💬</div>
+          <div class="service-name">Instagram Comments</div>
+          <div class="service-desc">Custom comments to increase authentic-looking engagement and boost post visibility.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$12.00</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 6-24 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 10</span><span>Max: 5,000</span>
+          </div>
+          <a href="/order?platform=instagram&type=comments" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:3rem 0;">
+
+    <!-- TikTok Services -->
+    <div class="platform-section" id="section-tiktok">
+      <h2 style="font-size:1.4rem;margin-bottom:1.5rem;">
+        <span style="background:linear-gradient(45deg,#ff0050,#00f2ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🎵 TikTok Services</span>
+      </h2>
+      <div class="services-grid">
+
+        <div class="card service-card" data-reveal>
+          <div class="service-badge" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">Hot 🔥</div>
+          <div class="service-platform"><span class="platform-dot platform-tiktok"></span>TikTok</div>
+          <div class="service-icon">👤</div>
+          <div class="service-name">TikTok Followers</div>
+          <div class="service-desc">Grow your TikTok audience fast with high-retention followers that boost your credibility.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$5.99</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 1-12 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 100</span><span>Max: 100,000</span>
+          </div>
+          <a href="/order?platform=tiktok&type=followers" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.1">
+          <div class="service-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">Popular</div>
+          <div class="service-platform"><span class="platform-dot platform-tiktok"></span>TikTok</div>
+          <div class="service-icon">♥️</div>
+          <div class="service-name">TikTok Likes</div>
+          <div class="service-desc">Get more hearts on your TikTok videos to boost virality and signal to the algorithm.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$1.99</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 0-2 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 100</span><span>Max: 100,000</span>
+          </div>
+          <a href="/order?platform=tiktok&type=likes" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.2">
+          <div class="service-badge" style="background:linear-gradient(135deg,#10b981,#06b6d4);">Cheapest</div>
+          <div class="service-platform"><span class="platform-dot platform-tiktok"></span>TikTok</div>
+          <div class="service-icon">▶️</div>
+          <div class="service-name">TikTok Views</div>
+          <div class="service-desc">Skyrocket your TikTok video views to increase For You Page exposure and organic growth.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$0.29</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 0-30 min</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 1,000</span><span>Max: 1,000,000</span>
+          </div>
+          <a href="/order?platform=tiktok&type=views" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.3">
+          <div class="service-platform"><span class="platform-dot platform-tiktok"></span>TikTok</div>
+          <div class="service-icon">🔁</div>
+          <div class="service-name">TikTok Shares</div>
+          <div class="service-desc">Boost your content sharing signals for better algorithmic distribution across TikTok.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$8.99</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 6-24 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 100</span><span>Max: 10,000</span>
+          </div>
+          <a href="/order?platform=tiktok&type=shares" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:3rem 0;">
+
+    <!-- YouTube Services -->
+    <div class="platform-section" id="section-youtube">
+      <h2 style="font-size:1.4rem;margin-bottom:1.5rem;">
+        <span style="background:linear-gradient(45deg,#ff0000,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">▶️ YouTube Services</span>
+      </h2>
+      <div class="services-grid">
+
+        <div class="card service-card" data-reveal>
+          <div class="service-badge" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">New</div>
+          <div class="service-platform"><span class="platform-dot platform-youtube"></span>YouTube</div>
+          <div class="service-icon">▶️</div>
+          <div class="service-name">YouTube Views</div>
+          <div class="service-desc">High-retention YouTube views to improve ranking, watch time metrics, and monetization eligibility.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$1.89</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 24-72 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 500</span><span>Max: 500,000</span>
+          </div>
+          <a href="/order?platform=youtube&type=views" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+        <div class="card service-card" data-reveal data-reveal-delay="0.1">
+          <div class="service-platform"><span class="platform-dot platform-youtube"></span>YouTube</div>
+          <div class="service-icon">👍</div>
+          <div class="service-name">YouTube Likes</div>
+          <div class="service-desc">Boost your like ratio to improve trust signals and help your video rank higher in search results.</div>
+          <div class="service-meta">
+            <div><div class="service-price">$6.99</div><div class="service-price-label">per 1,000</div></div>
+            <div class="service-delivery">⚡ 24-48 hours</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:.8rem;color:var(--text-muted);">
+            <span>Min: 100</span><span>Max: 20,000</span>
+          </div>
+          <a href="/order?platform=youtube&type=likes" class="btn btn-primary btn-full">Order Now →</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section" data-reveal>
+      <h2 class="section-title mb-2">Can't Find What You <span class="gradient-text">Need?</span></h2>
+      <p style="color:var(--text-secondary);margin-bottom:2rem;">Contact our team for custom packages and bulk orders at special rates.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/contact" class="btn btn-primary btn-lg">Contact Us</a>
+        <a href="/order" class="btn btn-outline btn-lg">Place Custom Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 Speed Bot's. All rights reserved.</span>
+      <span>⚡ Fast • Secure • Reliable</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+// Platform filter buttons
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(b => {
+      b.className = 'btn btn-outline btn-sm';
+    });
+    btn.className = 'btn btn-primary btn-sm';
+
+    document.querySelectorAll('.platform-section').forEach(sec => {
+      if (filter === 'all') {
+        sec.style.display = '';
+      } else {
+        sec.style.display = sec.id === 'section-' + filter ? '' : 'none';
+      }
+    });
+    document.querySelectorAll('hr').forEach(hr => {
+      hr.style.display = filter === 'all' ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

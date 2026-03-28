@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Speed Bot's</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">⚡ Admin</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar scrolled">
+  <div class="container">
+    <a href="/" class="nav-logo"><div class="nav-logo-icon">⚡</div>Speed Bot's <span style="font-size:.7rem;background:var(--grad-hot);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-left:.25rem;">ADMIN</span></a>
+    <ul class="nav-links">
+      <li><a href="/">← Site</a></li>
+      <li><a href="/admin" class="active">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-page">
+  <div class="container">
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+      <div>
+        <h1 style="font-size:1.6rem;font-weight:800;">Admin Panel</h1>
+        <p style="color:var(--text-muted);font-size:.875rem;">Manage orders, users, and services</p>
+      </div>
+      <div style="display:flex;gap:.5rem;">
+        <button class="btn btn-outline btn-sm" onclick="loadAll()">🔄 Refresh</button>
+        <a href="/order" class="btn btn-primary btn-sm">+ New Order</a>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+
+      <!-- Sidebar Nav -->
+      <aside>
+        <div class="card" style="padding:1rem;">
+          <ul style="list-style:none;" class="admin-nav">
+            <li><a href="#" class="active" onclick="showAdminPanel('stats',this)">📊 Overview</a></li>
+            <li><a href="#" onclick="showAdminPanel('orders',this)">📦 Orders</a></li>
+            <li><a href="#" onclick="showAdminPanel('users',this)">👥 Users</a></li>
+            <li><a href="#" onclick="showAdminPanel('services',this)">🛒 Services</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main>
+
+        <!-- Stats Panel -->
+        <div id="admin-panel-stats">
+          <h2 style="margin-bottom:1.5rem;font-size:1.1rem;font-weight:700;">📊 Overview</h2>
+
+          <div class="dashboard-stat-cards" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));">
+            <div class="stat-card">
+              <div class="stat-card-value" id="a-total-orders">—</div>
+              <div class="stat-card-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="a-pending">—</div>
+              <div class="stat-card-label">Pending</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="a-processing">—</div>
+              <div class="stat-card-label">Processing</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="a-completed">—</div>
+              <div class="stat-card-label">Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="a-revenue">—</div>
+              <div class="stat-card-label">Total Revenue</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="a-users">—</div>
+              <div class="stat-card-label">Total Users</div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card" style="margin-top:1.5rem;">
+            <h3 style="font-size:1rem;margin-bottom:1.25rem;">Recent Orders</h3>
+            <div class="orders-table-wrapper">
+              <table class="orders-table">
+                <thead>
+                  <tr><th>Order ID</th><th>Email</th><th>Service</th><th>Qty</th><th>Price</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-recent-orders">
+                  <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Panel -->
+        <div id="admin-panel-orders" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+            <h2 style="font-size:1.1rem;font-weight:700;">📦 All Orders</h2>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm admin-order-filter" data-status="all">All</button>
+              <button class="btn btn-outline btn-sm admin-order-filter" data-status="pending">Pending</button>
+              <button class="btn btn-outline btn-sm admin-order-filter" data-status="processing">Processing</button>
+              <button class="btn btn-outline btn-sm admin-order-filter" data-status="completed">Completed</button>
+            </div>
+          </div>
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr><th>Order ID</th><th>Email</th><th>Platform</th><th>Service</th><th>Target</th><th>Qty</th><th>Price</th><th>Status</th><th>Progress</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="admin-orders-body">
+                <tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Users Panel -->
+        <div id="admin-panel-users" style="display:none;">
+          <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;">👥 Users</h2>
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr><th>Username</th><th>Email</th><th>Role</th><th>Balance</th><th>Joined</th></tr>
+              </thead>
+              <tbody id="admin-users-body">
+                <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Services Panel -->
+        <div id="admin-panel-services" style="display:none;">
+          <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;">🛒 Services</h2>
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr><th>Name</th><th>Platform</th><th>Type</th><th>Price/1K</th><th>Min</th><th>Max</th><th>Delivery</th><th>Status</th></tr>
+              </thead>
+              <tbody id="admin-services-body">
+                <tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Status Update Modal -->
+<div id="status-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:none;align-items:center;justify-content:center;">
+  <div class="card" style="max-width:400px;width:90%;padding:2rem;">
+    <h3 style="margin-bottom:1.25rem;">Update Order Status</h3>
+    <p style="color:var(--text-muted);font-size:.875rem;margin-bottom:1.25rem;">Order: <strong id="modal-order-id" style="color:var(--purple-light);"></strong></p>
+    <div class="form-group">
+      <label class="form-label">New Status</label>
+      <select class="form-control" id="modal-status">
+        <option value="pending">Pending</option>
+        <option value="processing">Processing</option>
+        <option value="completed">Completed</option>
+        <option value="failed">Failed</option>
+        <option value="refunded">Refunded</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Progress % (0-100)</label>
+      <input type="number" class="form-control" id="modal-progress" min="0" max="100" value="0" />
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:1.25rem;">
+      <button class="btn btn-primary btn-full" onclick="confirmStatusUpdate()">Update</button>
+      <button class="btn btn-outline btn-full" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script>
+let allAdminOrders = [];
+let adminOrderFilter = 'all';
+let editingOrderId = null;
+
+async function loadAll() {
+  await Promise.all([loadStats(), loadOrders(), loadUsers(), loadServices()]);
+}
+
+async function loadStats() {
+  try {
+    const res = await fetch('/api/admin/stats');
+    if (!res.ok) { window.location.href = '/login'; return; }
+    const s = await res.json();
+    document.getElementById('a-total-orders').textContent = s.total;
+    document.getElementById('a-pending').textContent = s.pending;
+    document.getElementById('a-processing').textContent = s.processing;
+    document.getElementById('a-completed').textContent = s.completed;
+    document.getElementById('a-revenue').textContent = '$' + s.revenue;
+    document.getElementById('a-users').textContent = s.totalUsers;
+  } catch(e) { console.error(e); }
+}
+
+async function loadOrders() {
+  try {
+    const res = await fetch('/api/admin/orders');
+    allAdminOrders = await res.json();
+    renderAdminRecentOrders(allAdminOrders.slice(0, 8));
+    renderAdminAllOrders();
+  } catch(e) {}
+}
+
+async function loadUsers() {
+  try {
+    const res = await fetch('/api/admin/users');
+    const users = await res.json();
+    const tbody = document.getElementById('admin-users-body');
+    tbody.innerHTML = users.map(u => `
+      <tr>
+        <td style="font-weight:600;">${u.username}</td>
+        <td style="color:var(--text-muted);">${u.email}</td>
+        <td><span class="status-badge ${u.role === 'admin' ? 'status-processing' : 'status-completed'}">${u.role}</span></td>
+        <td style="color:var(--purple-light);">$${(u.balance||0).toFixed(2)}</td>
+        <td style="color:var(--text-muted);">${new Date(u.createdAt).toLocaleDateString()}</td>
+      </tr>
+    `).join('');
+  } catch(e) {}
+}
+
+async function loadServices() {
+  try {
+    const res = await fetch('/api/admin/services');
+    const services = await res.json();
+    const tbody = document.getElementById('admin-services-body');
+    tbody.innerHTML = services.map(s => `
+      <tr>
+        <td style="font-weight:600;">${s.name}</td>
+        <td>${platformEmoji(s.platform)} ${capitalize(s.platform)}</td>
+        <td>${capitalize(s.serviceType)}</td>
+        <td style="color:var(--purple-light);">$${s.pricePerThousand.toFixed(2)}</td>
+        <td>${s.minOrder.toLocaleString()}</td>
+        <td>${s.maxOrder.toLocaleString()}</td>
+        <td style="color:var(--neon-cyan);">${s.deliveryTime}</td>
+        <td><span class="status-badge ${s.isActive !== false ? 'status-completed' : 'status-failed'}">${s.isActive !== false ? 'Active' : 'Inactive'}</span></td>
+      </tr>
+    `).join('');
+  } catch(e) {}
+}
+
+function renderAdminRecentOrders(orders) {
+  const tbody = document.getElementById('admin-recent-orders');
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td><span style="font-family:var(--font-mono);color:var(--purple-light);font-size:.8rem;">${o.orderId}</span></td>
+      <td style="color:var(--text-muted);font-size:.8rem;">${o.userEmail}</td>
+      <td>${platformEmoji(o.platform)} ${capitalize(o.serviceType)}</td>
+      <td>${o.quantity.toLocaleString()}</td>
+      <td style="color:var(--purple-light);">$${o.price.toFixed(2)}</td>
+      <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+      <td><button class="btn btn-outline btn-sm" onclick="openStatusModal('${o._id}','${o.orderId}','${o.status}',${o.progress})">Edit</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderAdminAllOrders() {
+  const filtered = adminOrderFilter === 'all' ? allAdminOrders : allAdminOrders.filter(o => o.status === adminOrderFilter);
+  const tbody = document.getElementById('admin-orders-body');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-muted);">No orders found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(o => `
+    <tr>
+      <td><span style="font-family:var(--font-mono);color:var(--purple-light);font-size:.75rem;">${o.orderId}</span></td>
+      <td style="font-size:.8rem;color:var(--text-muted);">${o.userEmail}</td>
+      <td>${platformEmoji(o.platform)} ${capitalize(o.platform)}</td>
+      <td>${capitalize(o.serviceType)}</td>
+      <td style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;" title="${o.targetUrl}">${o.targetUrl}</td>
+      <td>${o.quantity.toLocaleString()}</td>
+      <td style="color:var(--purple-light);">$${o.price.toFixed(2)}</td>
+      <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+      <td>
+        <div style="min-width:70px;">
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${o.progress}%"></div></div>
+          <div style="font-size:.7rem;color:var(--text-muted);margin-top:.2rem;">${o.progress}%</div>
+        </div>
+      </td>
+      <td>
+        <div style="display:flex;gap:.25rem;">
+          <button class="btn btn-outline btn-sm" onclick="openStatusModal('${o._id}','${o.orderId}','${o.status}',${o.progress})">✏️</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// Admin order filters
+document.querySelectorAll('.admin-order-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.admin-order-filter').forEach(b => b.className = 'btn btn-outline btn-sm admin-order-filter');
+    btn.className = 'btn btn-primary btn-sm admin-order-filter';
+    adminOrderFilter = btn.dataset.status;
+    renderAdminAllOrders();
+  });
+});
+
+function showAdminPanel(id, linkEl) {
+  ['stats', 'orders', 'users', 'services'].forEach(p => {
+    document.getElementById('admin-panel-' + p).style.display = p === id ? '' : 'none';
+  });
+  document.querySelectorAll('.admin-nav a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+}
+
+function openStatusModal(orderId, displayId, currentStatus, currentProgress) {
+  editingOrderId = orderId;
+  document.getElementById('modal-order-id').textContent = displayId;
+  document.getElementById('modal-status').value = currentStatus;
+  document.getElementById('modal-progress').value = currentProgress;
+  const modal = document.getElementById('status-modal');
+  modal.style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('status-modal').style.display = 'none';
+  editingOrderId = null;
+}
+
+async function confirmStatusUpdate() {
+  if (!editingOrderId) return;
+  const status = document.getElementById('modal-status').value;
+  const progress = parseInt(document.getElementById('modal-progress').value);
+
+  try {
+    const res = await fetch(`/api/admin/orders/${editingOrderId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status, progress })
+    });
+    if (!res.ok) throw new Error('Update failed');
+
+    closeModal();
+    showToast('✅ Order updated successfully', 'success');
+    await loadOrders();
+    await loadStats();
+  } catch(err) {
+    showToast('❌ ' + err.message, 'error');
+  }
+}
+
+// Close modal on backdrop click
+document.getElementById('status-modal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+function platformEmoji(p) {
+  return { instagram: '📸', tiktok: '🎵', youtube: '▶️', twitter: '🐦', facebook: '📘' }[p] || '🌐';
+}
+
+function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+// Auto-refresh every 20s
+setInterval(loadAll, 20000);
+loadAll();
+</script>
+</body>
+</html>

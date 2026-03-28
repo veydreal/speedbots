@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Speed Bot's</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">⚡ Speed Bot's</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo"><div class="nav-logo-icon">⚡</div>Speed Bot's</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/order">Order Now</a></li>
+      <li><a href="/dashboard" class="active">Dashboard</a></li>
+      <li class="nav-admin-link hidden"><a href="/admin">Admin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-user-menu" style="display:flex;align-items:center;gap:.75rem;">
+        <span class="text-secondary" style="font-size:.85rem;">Hi, <strong class="nav-username" id="dash-username">User</strong></span>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard-page">
+  <div class="container">
+    <div class="dashboard-grid">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="card" style="padding:1.5rem;">
+          <div style="text-align:center;margin-bottom:1.5rem;">
+            <div style="width:60px;height:60px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto .75rem;">👤</div>
+            <div style="font-weight:700;" id="sidebar-username">Loading...</div>
+            <div style="font-size:.8rem;color:var(--text-muted);" id="sidebar-email">—</div>
+          </div>
+          <div style="background:var(--bg-secondary);border-radius:var(--radius);padding:1rem;text-align:center;margin-bottom:1.5rem;">
+            <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:.25rem;">BALANCE</div>
+            <div style="font-size:1.5rem;font-weight:800;font-family:var(--font-mono);background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="sidebar-balance">$0.00</div>
+            <button class="btn btn-outline btn-sm btn-full" style="margin-top:.75rem;">+ Add Funds</button>
+          </div>
+          <ul class="sidebar-nav" style="list-style:none;">
+            <li><a href="#overview" class="active" onclick="showPanel('overview',this)">📊 Overview</a></li>
+            <li><a href="#orders" onclick="showPanel('orders',this)">📦 My Orders</a></li>
+            <li><a href="/order">➕ New Order</a></li>
+            <li><a href="/services">🛒 Services</a></li>
+            <li><a href="#" onclick="logout();return false;" style="color:var(--text-muted);">🚪 Logout</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main>
+
+        <!-- Overview Panel -->
+        <div id="panel-overview">
+          <h2 style="margin-bottom:1.5rem;">📊 Overview</h2>
+
+          <div class="dashboard-stat-cards" id="stat-cards">
+            <div class="stat-card">
+              <div class="stat-card-value" id="stat-total-orders">—</div>
+              <div class="stat-card-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="stat-completed">—</div>
+              <div class="stat-card-label">Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="stat-processing">—</div>
+              <div class="stat-card-label">In Progress</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-value" id="stat-spent">—</div>
+              <div class="stat-card-label">Total Spent</div>
+            </div>
+          </div>
+
+          <!-- Recent Orders -->
+          <div class="card" style="margin-top:1.5rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+              <h3 style="font-size:1rem;">Recent Orders</h3>
+              <a href="#orders" onclick="showPanel('orders',null)" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="orders-table-wrapper">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Service</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-orders-body">
+                  <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading orders...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Order CTA -->
+          <div class="card" style="margin-top:1.5rem;text-align:center;padding:2rem;background:var(--grad-card);">
+            <div style="font-size:2rem;margin-bottom:.5rem;">🚀</div>
+            <h3 style="margin-bottom:.5rem;">Ready to Grow More?</h3>
+            <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:1.25rem;">Place a new order and see results within hours.</p>
+            <a href="/order" class="btn btn-primary">⚡ New Order</a>
+          </div>
+        </div>
+
+        <!-- Orders Panel -->
+        <div id="panel-orders" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+            <h2>📦 My Orders</h2>
+            <a href="/order" class="btn btn-primary btn-sm">+ New Order</a>
+          </div>
+
+          <!-- Filters -->
+          <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm order-filter" data-status="all">All</button>
+            <button class="btn btn-outline btn-sm order-filter" data-status="pending">Pending</button>
+            <button class="btn btn-outline btn-sm order-filter" data-status="processing">Processing</button>
+            <button class="btn btn-outline btn-sm order-filter" data-status="completed">Completed</button>
+          </div>
+
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Platform</th>
+                  <th>Service</th>
+                  <th>Target</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="all-orders-body">
+                <tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script>
+let allOrders = [];
+let activeFilter = 'all';
+
+// Load user data and orders
+async function loadDashboard() {
+  try {
+    // Load user
+    const userRes = await fetch('/api/auth/me');
+    if (!userRes.ok) { window.location.href = '/login'; return; }
+    const user = await userRes.json();
+
+    document.getElementById('dash-username').textContent = user.username;
+    document.getElementById('sidebar-username').textContent = user.username;
+    document.getElementById('sidebar-email').textContent = user.email;
+    document.getElementById('sidebar-balance').textContent = '$' + (user.balance || 0).toFixed(2);
+
+    // Load orders
+    const ordersRes = await fetch('/api/orders/my');
+    if (!ordersRes.ok) throw new Error('Failed to load orders');
+    allOrders = await ordersRes.json();
+
+    updateStats(user, allOrders);
+    renderRecentOrders(allOrders.slice(0, 5));
+    renderAllOrders(allOrders);
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function updateStats(user, orders) {
+  document.getElementById('stat-total-orders').textContent = orders.length;
+  document.getElementById('stat-completed').textContent = orders.filter(o => o.status === 'completed').length;
+  document.getElementById('stat-processing').textContent = orders.filter(o => o.status === 'processing' || o.status === 'pending').length;
+  const spent = orders.filter(o => o.status !== 'refunded').reduce((s, o) => s + o.price, 0);
+  document.getElementById('stat-spent').textContent = '$' + spent.toFixed(2);
+}
+
+function platformEmoji(p) {
+  return { instagram: '📸', tiktok: '🎵', youtube: '▶️', twitter: '🐦', facebook: '📘' }[p] || '🌐';
+}
+
+function renderRecentOrders(orders) {
+  const tbody = document.getElementById('recent-orders-body');
+  if (!orders.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">No orders yet. <a href="/order">Place your first order!</a></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td><span style="font-family:var(--font-mono);color:var(--purple-light);font-size:.8rem;">${o.orderId}</span></td>
+      <td>${platformEmoji(o.platform)} ${capitalize(o.platform)} ${capitalize(o.serviceType)}</td>
+      <td>${o.quantity.toLocaleString()}</td>
+      <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+      <td>
+        <div style="min-width:80px;">
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${o.progress}%"></div></div>
+          <div style="font-size:.7rem;color:var(--text-muted);margin-top:.2rem;">${o.progress}%</div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderAllOrders(orders) {
+  const filtered = activeFilter === 'all' ? orders : orders.filter(o => o.status === activeFilter);
+  const tbody = document.getElementById('all-orders-body');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">No orders found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(o => `
+    <tr>
+      <td><span style="font-family:var(--font-mono);color:var(--purple-light);font-size:.8rem;">${o.orderId}</span></td>
+      <td>${platformEmoji(o.platform)} ${capitalize(o.platform)}</td>
+      <td>${capitalize(o.serviceType)}</td>
+      <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${o.targetUrl}">${o.targetUrl}</td>
+      <td>${o.quantity.toLocaleString()}</td>
+      <td style="color:var(--purple-light);font-weight:600;">$${o.price.toFixed(2)}</td>
+      <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+      <td>
+        <div style="min-width:80px;">
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${o.progress}%"></div></div>
+          <div style="font-size:.7rem;color:var(--text-muted);margin-top:.2rem;">${o.progress}%</div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function showPanel(id, linkEl) {
+  document.getElementById('panel-overview').style.display = id === 'overview' ? '' : 'none';
+  document.getElementById('panel-orders').style.display = id === 'orders' ? '' : 'none';
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+}
+
+// Order filters
+document.querySelectorAll('.order-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.order-filter').forEach(b => b.className = 'btn btn-outline btn-sm order-filter');
+    btn.className = 'btn btn-primary btn-sm order-filter';
+    activeFilter = btn.dataset.status;
+    renderAllOrders(allOrders);
+  });
+});
+
+function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+// Auto-refresh every 15s to catch status updates
+setInterval(loadDashboard, 15000);
+
+loadDashboard();
+</script>
+</body>
+</html>

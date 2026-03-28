@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed Bot's — #1 Social Media Growth Service</title>
+  <meta name="description" content="Grow your Instagram & TikTok fast with real followers, likes, and views. Instant delivery. Trusted by 500K+ customers." />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-logo">⚡ Speed Bot's</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ─── Navbar ──────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      Speed Bot's
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/order">Order Now</a></li>
+      <li><a href="/faq">FAQ</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li class="nav-admin-link hidden"><a href="/admin">Admin</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="nav-auth-buttons" style="display:flex;gap:.5rem;">
+        <a href="/login" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <div class="nav-user-menu hidden" style="display:flex;align-items:center;gap:.75rem;">
+        <a href="/dashboard" class="btn btn-outline btn-sm">Dashboard</a>
+        <span class="text-secondary" style="font-size:.85rem;">Hi, <strong class="nav-username"></strong></span>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Hero ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content animate-fadein">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Trusted by 500,000+ creators worldwide
+      </div>
+
+      <h1 class="hero-title">
+        Grow Your<br>
+        <span class="gradient-text">Social Media</span><br>
+        Like a Rocket 🚀
+      </h1>
+
+      <p class="hero-subtitle">
+        Supercharge your Instagram & TikTok with real followers, likes, and views.
+        Lightning-fast delivery, 24/7 support, and results that last.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/services" class="btn btn-primary btn-lg">
+          🚀 View All Services
+        </a>
+        <a href="/order" class="btn btn-outline btn-lg">
+          ⚡ Order Now
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-counter data-target="500000" data-suffix="+">0</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-counter data-target="2500000" data-suffix="+">0</div>
+          <div class="hero-stat-label">Orders Delivered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-counter data-target="99" data-suffix="%">0</div>
+          <div class="hero-stat-label">Satisfaction Rate</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">24/7</div>
+          <div class="hero-stat-label">Live Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Features ────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2 class="section-title">Why Choose <span class="gradient-text">Speed Bot's</span>?</h2>
+      <p class="section-subtitle">Everything you need to grow your presence fast and safely.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="card feature-card" data-reveal data-reveal-delay="0">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Delivery</h3>
+        <p>Orders start processing within minutes. See real results hitting your profile in under an hour.</p>
+      </div>
+      <div class="card feature-card" data-reveal data-reveal-delay="0.1">
+        <div class="feature-icon">🛡️</div>
+        <h3>100% Secure</h3>
+        <p>No passwords required. We never ask for sensitive info. Your account stays safe, always.</p>
+      </div>
+      <div class="card feature-card" data-reveal data-reveal-delay="0.2">
+        <div class="feature-icon">👥</div>
+        <h3>Real Engagement</h3>
+        <p>High-quality, real-looking accounts that won't get flagged. Organic-style growth patterns.</p>
+      </div>
+      <div class="card feature-card" data-reveal data-reveal-delay="0.3">
+        <div class="feature-icon">🎧</div>
+        <h3>24/7 Support</h3>
+        <p>Our dedicated team is available around the clock to assist you with any questions or issues.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Services Preview ─────────────────────────────────────────── -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2 class="section-title">🔥 Popular <span class="gradient-text">Services</span></h2>
+      <p class="section-subtitle">Choose the boost that fits your goals. Results delivered fast.</p>
+    </div>
+
+    <div class="services-grid" id="featured-services">
+      <!-- Dynamically populated -->
+      <div class="card service-card">
+        <div class="service-badge">Most Popular</div>
+        <div class="service-platform"><span class="platform-dot platform-instagram"></span>Instagram</div>
+        <div class="service-icon">👥</div>
+        <div class="service-name">Instagram Followers</div>
+        <div class="service-desc">Real-looking followers to boost your Instagram credibility and reach new audiences.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">$4.99</div>
+            <div class="service-price-label">per 1,000</div>
+          </div>
+          <div class="service-delivery">⚡ 1-6 hours</div>
+        </div>
+        <a href="/order?platform=instagram&type=followers" class="btn btn-primary btn-full">Order Now</a>
+      </div>
+
+      <div class="card service-card">
+        <div class="service-badge">Fast</div>
+        <div class="service-platform"><span class="platform-dot platform-instagram"></span>Instagram</div>
+        <div class="service-icon">❤️</div>
+        <div class="service-name">Instagram Likes</div>
+        <div class="service-desc">Boost engagement on your posts with high-quality Instagram likes instantly.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">$2.49</div>
+            <div class="service-price-label">per 1,000</div>
+          </div>
+          <div class="service-delivery">⚡ 0-2 hours</div>
+        </div>
+        <a href="/order?platform=instagram&type=likes" class="btn btn-primary btn-full">Order Now</a>
+      </div>
+
+      <div class="card service-card">
+        <div class="service-badge" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">Hot 🔥</div>
+        <div class="service-platform"><span class="platform-dot platform-tiktok"></span>TikTok</div>
+        <div class="service-icon">👤</div>
+        <div class="service-name">TikTok Followers</div>
+        <div class="service-desc">Grow your TikTok audience fast with high-retention followers for credibility.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">$5.99</div>
+            <div class="service-price-label">per 1,000</div>
+          </div>
+          <div class="service-delivery">⚡ 1-12 hours</div>
+        </div>
+        <a href="/order?platform=tiktok&type=followers" class="btn btn-primary btn-full">Order Now</a>
+      </div>
+
+      <div class="card service-card">
+        <div class="service-badge" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">Best Value</div>
+        <div class="service-platform"><span class="platform-dot platform-tiktok"></span>TikTok</div>
+        <div class="service-icon">▶️</div>
+        <div class="service-name">TikTok Views</div>
+        <div class="service-desc">Skyrocket your TikTok video views to increase For You Page exposure fast.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">$0.29</div>
+            <div class="service-price-label">per 1,000</div>
+          </div>
+          <div class="service-delivery">⚡ 0-30 min</div>
+        </div>
+        <a href="/order?platform=tiktok&type=views" class="btn btn-primary btn-full">Order Now</a>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="/services" class="btn btn-outline btn-lg">View All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Stats ────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="stats-section" data-reveal>
+      <div class="stats-grid">
+        <div>
+          <div class="stat-number" data-counter data-target="500000" data-suffix="+">0</div>
+          <div class="stat-label">Customers Served</div>
+        </div>
+        <div>
+          <div class="stat-number" data-counter data-target="2500000" data-suffix="+">0</div>
+          <div class="stat-label">Orders Completed</div>
+        </div>
+        <div>
+          <div class="stat-number" data-counter data-target="99" data-suffix="%">0</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+        <div>
+          <div class="stat-number" data-counter data-target="10" data-suffix=" Platforms">0</div>
+          <div class="stat-label">Platforms Supported</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials ─────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2 class="section-title">What Our <span class="gradient-text">Clients Say</span></h2>
+      <p class="section-subtitle">Join hundreds of thousands of happy creators who trust Speed Bot's.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="card testimonial-card" data-reveal>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Ordered 5,000 Instagram followers and they started arriving within 30 minutes. My engagement went through the roof! Will definitely order again."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SL</div>
+          <div>
+            <div class="testimonial-name">Sarah L.</div>
+            <div class="testimonial-handle">@sarah.lifestyle</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card testimonial-card" data-reveal data-reveal-delay="0.1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"My TikTok video went from 200 views to 50K overnight after buying views here. The algorithm picked it up for real after that. Insane ROI."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">MK</div>
+          <div>
+            <div class="testimonial-name">Marcus K.</div>
+            <div class="testimonial-handle">@marcuscreatez</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card testimonial-card" data-reveal data-reveal-delay="0.2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best service I've used in 3 years of growing my brand. Fast, reliable, and their support team answered within minutes. Highly recommend."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">JT</div>
+          <div>
+            <div class="testimonial-name">Jessica T.</div>
+            <div class="testimonial-handle">@jessica.travels</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card testimonial-card" data-reveal data-reveal-delay="0.1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Needed to boost my business page before a product launch. Got 10K Instagram followers in under 6 hours. The launch was a massive success!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">RP</div>
+          <div>
+            <div class="testimonial-name">Ryan P.</div>
+            <div class="testimonial-handle">@ryans_brand</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card testimonial-card" data-reveal data-reveal-delay="0.2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I was skeptical but Speed Bot's changed the game for me. Used it to launch my TikTok channel and hit 10K followers in the first week. Unreal."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">AN</div>
+          <div>
+            <div class="testimonial-name">Aisha N.</div>
+            <div class="testimonial-handle">@aishabeauty</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card testimonial-card" data-reveal data-reveal-delay="0.3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Simple dashboard, instant delivery, and great prices. I've ordered 15+ times and every single time has been perfect. Speed Bot's is my go-to."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">DM</div>
+          <div>
+            <div class="testimonial-name">Daniel M.</div>
+            <div class="testimonial-handle">@danielmusic_</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ (Short) ──────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2 class="section-title">Common <span class="gradient-text">Questions</span></h2>
+      <p class="section-subtitle">Quick answers to what you need to know.</p>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      <div class="faq-item">
+        <div class="faq-question">
+          Is Speed Bot's safe to use?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes! We never ask for your password or any sensitive login details. We only need your username or profile/post URL to deliver the service. Our methods are designed to be safe and compliant.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          How fast will I see results?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Most orders begin processing within minutes. Delivery speed depends on the service — views can arrive in under 30 minutes, while followers may take 1-12 hours for natural delivery.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          What payment methods do you accept?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We accept all major credit/debit cards, PayPal, and cryptocurrency. All payments are processed through secure, encrypted channels.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Do you offer refunds?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes! If we fail to deliver your order within the stated timeframe, you'll receive a full refund or re-delivery at no extra cost. Customer satisfaction is our priority.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="/faq" class="btn btn-outline">View All FAQs →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ──────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section" data-reveal>
+      <h2 class="section-title mb-2">Ready to <span class="gradient-text">Go Viral?</span></h2>
+      <p style="color:var(--text-secondary);margin-bottom:2rem;font-size:1.1rem;">
+        Join 500,000+ creators. Get your first order delivered in minutes.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/order" class="btn btn-primary btn-lg">⚡ Start Growing Now</a>
+        <a href="/services" class="btn btn-outline btn-lg">Browse Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="display:inline-flex;margin-bottom:.5rem;">
+          <div class="nav-logo-icon">⚡</div>Speed Bot's
+        </div>
+        <p>The fastest, most trusted social media growth service. Helping creators and businesses reach their potential since 2021.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="/order?platform=instagram">Instagram Growth</a></li>
+          <li><a href="/order?platform=tiktok">TikTok Growth</a></li>
+          <li><a href="/order?platform=youtube">YouTube Views</a></li>
+          <li><a href="/services">All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/terms#privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul class="footer-links">
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/order">Order Now</a></li>
+          <li><a href="/login">Login</a></li>
+          <li><a href="/register">Register</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Speed Bot's. All rights reserved.</span>
+      <span>⚡ Powered by Speed Bot's Technology</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
